@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211632">
+  <meta name="description" content="Studio luyện shadowing tiếng Hàn TOPIK 5–6 trong 14 ngày. Nghe, lặp câu, ghi âm, luyện nghe theo chủ đề và ôn từ vựng.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./lessons.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./listening-data.js"></script>
+  <script defer src="./study.js"></script>
+  <title>소리연습 · Studio Shadowing tiếng Hàn</title>
+</head>
+<body>
+<a class="skip" href="#practice">Đến phần luyện tập</a>
+<header class="topbar" id="top">
+  <div class="frame topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><strong lang="ko">소리연습</strong><small>Studio Shadowing</small></span>
+    </a>
+    <nav aria-label="Điều hướng">
+      <a href="#practice">Luyện tập</a>
+      <a href="#curriculum">Lộ trình</a>
+      <a href="#listening">Luyện nghe</a>
+      <a href="#vocabulary">Từ vựng</a>
+      <a href="#resources">Nguồn luyện</a>
+    </nav>
+    <span class="level">TOPIK 5–6</span>
+  </div>
+</header>
+<main class="frame">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Shadowing tiếng Hàn</h1>
+      <p>14 ngày luyện ngữ điệu, phát âm và phản xạ trong hội thoại thực tế.</p>
+      <a class="button hero-button" href="#practice">Vào bài tập</a>
+    </div>
+    <div class="hero-visual" aria-hidden="true"><div id="hero-wave"></div></div>
+  </section>
+  <div class="workspace">
+    <aside id="curriculum" class="panel curriculum" aria-labelledby="curriculum-title">
+      <div class="curriculum-header">
+        <h2 id="curriculum-title">Lộ trình 14 ngày</h2>
+        <div class="progress-copy"><span>Tiến độ của bạn</span><strong id="progress-label">0 / 14</strong></div>
+        <progress id="progress" value="0" max="14" aria-label="Số ngày đã hoàn thành"></progress>
+      </div>
+      <div class="week-tabs" aria-label="Chọn nhóm bài">
+        <button id="week-one" type="button" aria-pressed="true">Ngày 1–7</button>
+        <button id="week-two" type="button" aria-pressed="false">Ngày 8–14</button>
+      </div>
+      <ol id="lesson-list" class="lesson-list"></ol>
+      <p class="sidebar-note">Gợi ý dành <strong>10–15 phút</strong> mỗi ngày.</p>
+    </aside>
+    <div class="studio">
+      <section id="practice" class="panel practice" aria-labelledby="lesson-title">
+        <div class="practice-heading">
+          <div class="lesson-meta"><span id="day-tag"></span><span id="register"></span></div>
+          <h2 id="lesson-title"></h2>
+          <p id="lesson-ko" lang="ko"></p>
+          <p id="context"></p>
+        </div>
+        <div class="audio-board">
+          <div class="play-group">
+            <button type="button" id="previous" class="icon-button transport" aria-label="Câu trước" title="Câu trước"></button>
+            <button type="button" id="play" class="icon-button main-play" aria-label="Phát câu" title="Phát câu"></button>
+            <button type="button" id="next" class="icon-button transport" aria-label="Câu sau" title="Câu sau"></button>
+          </div>
+          <div class="audio-meta"><strong id="line-counter">Câu 1 / 6</strong><span id="player-status" role="status">Sẵn sàng phát</span></div>
+          <button type="button" id="play-all" class="button button-secondary" aria-pressed="false">Nghe cả bài</button>
+        </div>
+        <div class="settings">
+          <label class="select-control"><span>Tốc độ</span><span class="select-wrap"><select id="rate">
+            <option value="0.65">0,65×</option><option value="0.8">0,8×</option><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option>
+          </select></span></label>
+          <label class="select-control"><span>Lặp mỗi câu</span><span class="select-wrap"><select id="repeat">
+            <option value="1" selected>1 lần</option><option value="2">2 lần</option><option value="3">3 lần</option><option value="5">5 lần</option><option value="loop">Liên tục</option>
+          </select></span></label>
+          <button type="button" class="button transcript-toggle" id="transcript" aria-pressed="false"></button>
+        </div>
+        <ol class="dialogue" id="dialogue" aria-label="Các câu hội thoại"></ol>
+      </section>
+      <section class="panel learning" aria-labelledby="exercise-title">
+        <div class="focus">
+          <p class="section-label">Điểm phát âm</p>
+          <h2 id="focus"></h2>
+          <p id="sound" lang="ko"></p>
+          <p id="tip"></p>
+          <p class="expression"><strong id="expression" lang="ko"></strong><span id="meaning"></span></p>
+        </div>
+        <div class="exercise">
+          <p class="section-label">Thực hành</p>
+          <h2 id="exercise-title">Đến lượt bạn nói</h2>
+          <p id="task"></p>
+          <div class="recording-controls">
+            <button type="button" id="record" class="button record-button"></button>
+            <button type="button" id="delete-recording" class="button text-button" hidden>Xóa bản ghi</button>
+          </div>
+          <p id="record-status" class="record-status" role="status">Tiến độ và bản ghi được lưu trong trình duyệt này.</p>
+          <audio id="recording" controls preload="metadata" hidden aria-label="Nghe lại bản ghi của bạn"></audio>
+        </div>
+        <div class="complete-row">
+          <button type="button" id="complete" class="button button-primary" aria-pressed="false"></button>
+          <button type="button" id="next-day" class="button button-secondary">Bài tiếp theo</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section id="listening" class="resources study-section" aria-labelledby="listening-title">
+    <div class="resources-heading">
+      <h2 id="listening-title">Luyện nghe theo chủ đề</h2>
+      <p>Nghe lần đầu để bắt ý chính. Nghe lại với phụ đề hoặc lời dẫn, rồi tóm tắt bằng tiếng Hàn.</p>
+    </div>
+    <p class="study-note"><strong>Từ trong lời</strong> đã được đối chiếu với phụ đề hoặc lời dẫn của nguồn. <strong>Từ chuẩn bị</strong> dựa trên chủ đề, tiêu đề hoặc mô tả.</p>
+    <div id="listening-filters" class="study-filters" role="group" aria-label="Chủ đề bài nghe"></div>
+    <ul id="listening-list" class="listen-list"></ul>
+  </section>
+  <section id="vocabulary" class="resources study-section" aria-labelledby="vocabulary-title">
+    <div class="resources-heading">
+      <h2 id="vocabulary-title" tabindex="-1">Học từ vựng</h2>
+      <p>Tìm theo tiếng Hàn hoặc tiếng Việt. Bật chế độ thẻ để tự nhớ nghĩa trước khi xem ví dụ.</p>
+    </div>
+    <div class="panel vocab-panel">
+      <div class="vocab-filters">
+        <label class="vocab-field" for="vocab-query">Tìm từ
+          <input id="vocab-query" type="search" placeholder="Ví dụ: 기준금리 hoặc lãi suất" autocomplete="off">
+        </label>
+        <label class="vocab-field" for="vocab-clip">Bài nghe
+          <span class="select-wrap"><select id="vocab-clip"><option value="">Tất cả bài nghe</option></select></span>
+        </label>
+        <div class="vocab-actions">
+          <label class="vocab-checkbox"><input id="vocab-unlearned" type="checkbox"> Chưa thuộc</label>
+          <button id="vocab-mode" type="button" class="button button-secondary" aria-pressed="false">Ôn bằng thẻ</button>
+        </div>
+      </div>
+      <p id="vocab-count" class="vocab-count" role="status"></p>
+      <p id="vocab-storage" class="study-note" role="status">Trạng thái thuộc từ được lưu trong trình duyệt này.</p>
+      <ul id="vocab-list" class="vocab-list"></ul>
+      <div id="vocab-card" class="vocab-card" hidden></div>
+      <div id="vocab-pagination" class="vocab-page" aria-label="Điều hướng từ vựng" hidden>
+        <button id="vocab-prev" type="button" class="button button-secondary" aria-label="Trang hoặc thẻ trước">Trước</button>
+        <span id="vocab-position"></span>
+        <button id="vocab-next" type="button" class="button button-secondary" aria-label="Trang hoặc thẻ tiếp theo">Tiếp</button>
+      </div>
+    </div>
+  </section>
+  <section id="resources" class="resources" aria-labelledby="resources-title">
+    <div class="resources-heading">
+      <h2 id="resources-title">Nguồn luyện thêm</h2>
+      <p>Chọn một đoạn ngắn để luyện theo giọng người thật.</p>
+    </div>
+    <ul id="source-list" class="source-list"></ul>
+  </section>
+</main>
+<footer class="frame footer"><span><strong lang="ko">소리연습</strong> · Studio Shadowing</span><span>Hội thoại tự biên soạn · Giọng tổng hợp Supertone Supertonic 3</span></footer>
+</body>
+</html>
